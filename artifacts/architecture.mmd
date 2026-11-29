@@ -1,0 +1,51 @@
+flowchart LR
+    U[Business user] --> CLI[CLI]
+
+    subgraph CONTROL["AI Factory control plane"]
+        GOV[Policy, identity<br/>and approvals]
+        REG[Agent, prompt and<br/>tool registry]
+        DEV[Development<br/>templates]
+        EVAL[Evaluation and<br/>regression suite]
+        OBS[Logs, traces, metrics<br/>alerts and feedback]
+    end
+
+    subgraph RUNTIME["Approved on-premises runtime"]
+        ORCH[LangGraph orchestrator<br/>bounded steps]
+        GUARD[Input/output and<br/>evidence guardrails]
+        MODEL[Ollama model gateway<br/>local or approved endpoint]
+        VERIFY[Numerical and citation<br/>verifier]
+    end
+
+    subgraph DATA["Protected manufacturing data plane"]
+        CATALOG[Data catalogue and<br/>semantic metadata]
+        SQL[DuckDB<br/>read-only structured data]
+        RAG[RAG retrieval<br/>SQLite vector index]
+        KB[KPI, schema, evidence<br/>and limitation records]
+        TRACE[Trace store<br/>SQLite now, OTel later]
+    end
+
+    CLI --> ORCH
+    GOV --> CLI
+    GOV --> REG
+    REG --> ORCH
+    DEV --> REG
+    EVAL --> REG
+    EVAL --> ORCH
+    ORCH <--> MODEL
+    ORCH --> RAG
+    ORCH --> SQL
+    RAG --> KB
+    CATALOG --> SQL
+    CATALOG --> KB
+    ORCH --> GUARD
+    GUARD --> VERIFY
+    VERIFY --> CLI
+    ORCH --> TRACE
+    GUARD --> TRACE
+    ORCH --> OBS
+    TRACE --> OBS
+
+    classDef prototype fill:#dff3e4,stroke:#247a3d,stroke-width:2px,color:#15351d;
+    classDef governance fill:#f4edff,stroke:#6d49a4,stroke-width:1.5px,color:#2f2145;
+    class ORCH,MODEL,RAG,SQL,KB,GUARD,VERIFY,TRACE prototype;
+    class GOV,REG,DEV,EVAL,OBS governance;
