@@ -328,6 +328,7 @@ def _build_graph():
     graph.add_edge(START, "route")
     graph.add_edge("route", "retrieve")
     graph.add_edge("route", "execute")
+    graph.add_edge("retrieve", "answer")
     graph.add_edge("execute", "answer")
     graph.add_edge("answer", END)
     return graph.compile()
