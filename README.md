@@ -4,8 +4,6 @@ A small, traceable data agent for the Zeiss AI Engineer use case. It combines do
 
 The prototype shows how an AI agent can answer questions with evidence, explain its limitations and refuse when the required data is missing.
 
-Implementation details: [plan.md](plan.md)
-
 ## What it does
 
 The command-line agent:
