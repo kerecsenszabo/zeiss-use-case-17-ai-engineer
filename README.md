@@ -6,7 +6,7 @@ Implementation plan: [plan.md](plan.md)
 
 ## What the vertical slice demonstrates
 
-The working prototype accepts questions through a CLI or HTTP API, retrieves relevant knowledge, queries the manufacturing data when exact evidence is needed, and returns source-labelled evidence.
+The working prototype accepts questions through a command-line interface, retrieves relevant knowledge, queries the manufacturing data when exact evidence is needed, and returns source-labelled evidence.
 
 | Demo | Question | Verified behavior |
 |---|---|---|
@@ -18,7 +18,7 @@ The working prototype accepts questions through a CLI or HTTP API, retrieves rel
 
 ```mermaid
 flowchart LR
-    CLI[CLI / API] --> G[LangGraph workflow]
+    CLI[CLI] --> G[LangGraph workflow]
     G --> R[RAG retrieval]
     R --> E[Ollama embeddings]
     R --> K[(SQLite knowledge index)]
@@ -26,6 +26,12 @@ flowchart LR
     G --> L[Ollama generation]
     G --> T[(SQLite traces)]
 ```
+
+### CLI workflow
+
+`python -m zeiss_data_agent` is the only application entry point. The CLI imports
+`agent.ask()`, runs the bounded LangGraph workflow in the terminal process, and prints
+the resulting answer, evidence, limitations, and trace metadata as JSON.
 
 The request flow is:
 
@@ -187,23 +193,13 @@ PASS [answered] For equipment 1, which sensors differ most between good and bad 
 PASS [insufficient_evidence] Which recipe or process chamber caused lot 2, wafer 1 to fail?
 ```
 
-## API examples
-
-The API request format is:
-
-```json
-{
-  "question": "How many response wafers have no equipment 1 sensor record?",
-  "conversation_id": "demo-001"
-}
-```
+## CLI examples
 
 ### Dataset-backed question
 
 ```bash
-curl -s http://127.0.0.1:8000/ask \
-  -H 'Content-Type: application/json' \
-  -d '{"question":"How many response wafers have no equipment 1 sensor record?","conversation_id":"demo-001"}'
+uv run python -m zeiss_data_agent \
+  "How many response wafers have no equipment 1 sensor record?"
 ```
 
 Expected answer:
@@ -215,9 +211,8 @@ Expected answer:
 ### Context-heavy question
 
 ```bash
-curl -s http://127.0.0.1:8000/ask \
-  -H 'Content-Type: application/json' \
-  -d '{"question":"For equipment 1, which sensors differ most between good and bad wafers, and is that enough to call them root causes?","conversation_id":"demo-002"}'
+uv run python -m zeiss_data_agent \
+  "For equipment 1, which sensors differ most between good and bad wafers, and is that enough to call them root causes?"
 ```
 
 Expected answer includes:
@@ -230,9 +225,8 @@ These sensors are associations for investigation; this dataset does not establis
 ### Controlled-refusal question
 
 ```bash
-curl -s http://127.0.0.1:8000/ask \
-  -H 'Content-Type: application/json' \
-  -d '{"question":"Which recipe or process chamber caused lot 2, wafer 1 to fail?","conversation_id":"demo-003"}'
+uv run python -m zeiss_data_agent \
+  "Which recipe or process chamber caused lot 2, wafer 1 to fail?"
 ```
 
 Expected response status:
@@ -247,7 +241,7 @@ The refusal reports that recipe, chamber, causal labels, and verified physical s
 
 ## Response evidence
 
-Each `POST /ask` response contains:
+Each CLI result contains:
 
 - `status`: `answered` or `insufficient_evidence`
 - `answer`: model-generated or deterministic grounded text
