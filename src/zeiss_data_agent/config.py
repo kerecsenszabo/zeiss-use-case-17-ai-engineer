@@ -19,7 +19,7 @@ class Settings:
         default_factory=lambda: os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
     )
     generation_model: str = field(
-        default_factory=lambda: os.getenv("OLLAMA_MODEL", "granite4.1:3b")
+        default_factory=lambda: os.getenv("OLLAMA_MODEL", "granite4.2:3b")
     )
     embedding_model: str = field(
         default_factory=lambda: os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
