@@ -10,12 +10,17 @@ import httpx
 import numpy as np
 
 from .config import settings
+from .ollama import KEEP_ALIVE_SECONDS
 
 
 def _embed_query(question: str) -> np.ndarray:
     response = httpx.post(
         f"{settings.ollama_base_url}/api/embed",
-        json={"model": settings.embedding_model, "input": [question]},
+        json={
+            "model": settings.embedding_model,
+            "input": [question],
+            "keep_alive": KEEP_ALIVE_SECONDS,
+        },
         timeout=60,
     )
     response.raise_for_status()

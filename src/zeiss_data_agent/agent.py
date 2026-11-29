@@ -12,6 +12,7 @@ from langgraph.graph import END, START, StateGraph
 
 from .config import settings
 from .models import AskResponse
+from .ollama import KEEP_ALIVE_SECONDS, contained_models
 from .rag import retrieve
 from .tools.data import (
     coverage_result,
@@ -140,6 +141,7 @@ RETRIEVED_CONTEXT:
             ],
             "stream": False,
             "think": False,
+            "keep_alive": KEEP_ALIVE_SECONDS,
             "options": {"temperature": 0, "num_predict": 220},
         },
         timeout=120,
@@ -337,15 +339,16 @@ AGENT_GRAPH = _build_graph()
 def ask(question: str, conversation_id: str = "demo") -> AskResponse:
     started_at = time.perf_counter()
     request_id = str(uuid.uuid4())
-    result = AGENT_GRAPH.invoke(
-        {
-            "question": question,
-            "conversation_id": conversation_id,
-            "request_id": request_id,
-            "started_at": started_at,
-        },
-        config={"recursion_limit": settings.max_tool_steps + 4},
-    )
+    with contained_models():
+        result = AGENT_GRAPH.invoke(
+            {
+                "question": question,
+                "conversation_id": conversation_id,
+                "request_id": request_id,
+                "started_at": started_at,
+            },
+            config={"recursion_limit": settings.max_tool_steps + 4},
+        )
     latency_ms = round((time.perf_counter() - started_at) * 1000)
     retrieved_ids = [chunk["chunk_id"] for chunk in result.get("retrieved", [])]
     response = AskResponse(

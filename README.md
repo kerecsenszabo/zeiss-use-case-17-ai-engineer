@@ -41,7 +41,12 @@ The request flow is:
 4. Execute an explicit, validated DuckDB query when the question requires exact data.
 5. Ask `granite4.2:3b` to phrase an answer from verified facts and retrieved context.
 6. Validate numerical and causal-language requirements; use a deterministic answer if model output fails validation.
-7. Return answer, evidence, limitations, and trace metadata, then persist the trace in SQLite.
+7. Unload both local models and return answer, evidence, limitations, and trace metadata, then persist the trace in SQLite.
+
+Ollama model memory is scoped to the run. Each embedding or generation request uses
+`keep_alive: 0`, and `ask()` also performs a best-effort unload of the embedding and
+generation models in a `finally` block. The Ollama server itself stays running; only the
+models are released.
 
 ## Architecture documents
 

@@ -65,7 +65,7 @@ def chunks_for_document(path: Path) -> list[dict[str, str]]:
 def embed(texts: list[str]) -> list[list[float]]:
     response = httpx.post(
         f"{OLLAMA_BASE_URL}/api/embed",
-        json={"model": EMBED_MODEL, "input": texts},
+        json={"model": EMBED_MODEL, "input": texts, "keep_alive": 0},
         timeout=120,
     )
     response.raise_for_status()
