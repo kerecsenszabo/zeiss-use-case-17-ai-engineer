@@ -72,7 +72,3 @@ The prototype proves the main interaction. It is not ready for company data or p
 1. **Pilot:** add login, permissions, query timeouts, stronger tests, versioning and central traces.
 2. **Controlled rollout:** deploy on the internal platform, add the data catalogue, monitoring and rollback.
 3. **Shared AI Factory:** reuse templates and shared model, retrieval, evaluation and monitoring services across teams.
-
-## Interview answer
-
-> “The prototype proves the agent and the evidence contract. Production readiness means adding security, governed data access, broader testing, versioned releases, monitoring and reliable deployment around the same design.”

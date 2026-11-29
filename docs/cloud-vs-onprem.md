@@ -41,7 +41,3 @@ Choose this when:
 ### Hybrid
 
 Use protected on-premises data and tools with approved cloud model capacity. Keep the same agent interface, version, evidence format and security controls across environments.
-
-## Interview answer
-
-> “I would keep the sensitive data plane on-premises and allow cloud where policy, scale or operations make it useful. The agent remains portable because models, data tools and traces use defined interfaces.”
