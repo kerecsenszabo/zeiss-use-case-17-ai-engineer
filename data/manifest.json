@@ -1,0 +1,20 @@
+{
+  "name": "Equipment Sensor Data from Semiconductor Frontend Production",
+  "producer": "KAI Kompetenzzentrum Automobil- und Industrieelektronik",
+  "record_url": "https://zenodo.org/records/4322353",
+  "dataset_url": "https://zenodo.org/api/records/4322353/files/EquipmentDataFinal.zip/content",
+  "doi": "10.5281/zenodo.4322353",
+  "licence": "CC BY 4.0",
+  "download_date": "2026-11-29",
+  "archive": "EquipmentDataFinal.zip",
+  "checksum": {
+    "md5": "e42942d4cf1771f4e53967d760679c88",
+    "sha256": "71ff55f96058da865f43db7d27df43e5b93d3d682ef13dbf809c034edb658091"
+  },
+  "files": [
+    "DataSetDescription.txt",
+    "equipment1.csv",
+    "equipment2.csv",
+    "response.csv"
+  ]
+}
