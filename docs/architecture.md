@@ -14,7 +14,7 @@ The prototype implements one narrow agent through this larger design.
 
 The production data plane stays inside the company network by default. Approved cloud services can be used when the data rules allow it.
 
-![AI Factory architecture](../artifacts/architecture.svg)
+![AI Factory architecture](../artifacts/architecture.png)
 
 The diagram source is in [architecture.mmd](../artifacts/architecture.mmd).
 
