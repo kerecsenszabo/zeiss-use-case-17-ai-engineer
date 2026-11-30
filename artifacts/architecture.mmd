@@ -8,6 +8,7 @@ flowchart LR
         DEV[Development<br/>templates]
         EVAL[Evaluation and<br/>regression suite]
         OBS[Logs, traces, metrics<br/>alerts and feedback]
+        CATALOG[Data catalogue and<br/>semantic metadata]
     end
 
     subgraph RUNTIME["Approved on-premises runtime"]
@@ -18,7 +19,6 @@ flowchart LR
     end
 
     subgraph DATA["Protected manufacturing data plane"]
-        CATALOG[Data catalogue and<br/>semantic metadata]
         SQL[DuckDB<br/>read-only structured data]
         RAG[RAG retrieval<br/>SQLite vector index]
         KB[KPI, schema, evidence<br/>and limitation records]
@@ -48,5 +48,9 @@ flowchart LR
 
     classDef prototype fill:#dff3e4,stroke:#247a3d,stroke-width:2px,color:#15351d;
     classDef governance fill:#f4edff,stroke:#6d49a4,stroke-width:1.5px,color:#2f2145;
-    class ORCH,MODEL,RAG,SQL,KB,GUARD,VERIFY,TRACE,CATALOG prototype;
-    class GOV,REG,DEV,EVAL,OBS governance;
+    class ORCH,MODEL,RAG,SQL,KB,GUARD,VERIFY,TRACE prototype;
+    class GOV,REG,DEV,EVAL,OBS,CATALOG governance;
+
+    style CONTROL fill:#FDF4FF,stroke:#E879F9
+    style RUNTIME fill:#F0FDFA,stroke:#2DD4BF
+    style DATA fill:#FFF7ED,stroke:#FB923C

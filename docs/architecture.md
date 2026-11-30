@@ -8,7 +8,7 @@ The prototype implements one narrow agent through this larger design.
 
 ## Three layers
 
-- **Control plane:** manages agent versions, approvals, tests and monitoring.
+- **Control plane:** manages agent versions, approvals, tests, monitoring and the data catalogue.
 - **Runtime:** runs the agent, calls models and tools, and checks the answer.
 - **Data plane:** stores manufacturing data, knowledge documents and traces.
 

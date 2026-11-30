@@ -53,7 +53,7 @@ Further reading:
 - [AI Factory architecture](docs/architecture.md)
 - [Cloud versus on-premises](docs/cloud-vs-onprem.md)
 - [Production readiness](docs/production-readiness.md)
-- [Architecture diagram](artifacts/architecture.svg)
+- [Architecture diagram](artifacts/architecture.png)
 
 ## Dataset
 
