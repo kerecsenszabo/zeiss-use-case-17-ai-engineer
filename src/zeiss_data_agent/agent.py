@@ -365,7 +365,7 @@ def ask(question: str, conversation_id: str = "demo") -> AskResponse:
             "llm_used": result.get("llm_used", False),
             "fallback_used": result.get("fallback_used", False),
             "intent": result["intent"],
-            "tool_calls": result.get("tool_calls", 0) + 1,
+            "tool_calls": result.get("tool_calls", 0),
             "retrieved_chunks": retrieved_ids,
             "max_tool_steps": settings.max_tool_steps,
             "latency_ms": latency_ms,
